@@ -26,7 +26,7 @@ RUN set -ex && \
     ;; \
     esac && \
     echo "Downloading supercronic for ${TARGETARCH} from ${SUPERCRONIC_URL}" && \
-    # 添加重试机制和超时设置
+    # Add retry mechanism and timeout settings
     for i in 1 2 3 4 5; do \
     echo "Download attempt $i/5"; \
     if curl --fail --silent --show-error --location --retry 3 --retry-delay 2 --connect-timeout 30 --max-time 120 -o "$SUPERCRONIC" "$SUPERCRONIC_URL"; then \
@@ -45,7 +45,7 @@ RUN set -ex && \
     chmod +x "$SUPERCRONIC" && \
     mv "$SUPERCRONIC" "/usr/local/bin/${SUPERCRONIC}" && \
     ln -s "/usr/local/bin/${SUPERCRONIC}" /usr/local/bin/supercronic && \
-    # 验证安装
+    # Verify installation
     supercronic -version && \
     apt-get remove -y curl && \
     apt-get clean && \
@@ -57,7 +57,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY main.py .
 COPY docker/manage.py .
 
-# 复制 entrypoint.sh 并强制转换为 LF 格式
+# Copy entrypoint.sh and force convert to LF format
 COPY docker/entrypoint.sh /entrypoint.sh.tmp
 RUN sed -i 's/\r$//' /entrypoint.sh.tmp && \
     mv /entrypoint.sh.tmp /entrypoint.sh && \

@@ -1,7 +1,7 @@
 """
-缓存服务
+Cache Service
 
-实现TTL缓存机制，提升数据访问性能。
+Implements a TTL cache mechanism to improve data access performance.
 """
 
 import time
@@ -10,43 +10,43 @@ from threading import Lock
 
 
 class CacheService:
-    """缓存服务类"""
+    """Cache Service Class"""
 
     def __init__(self):
-        """初始化缓存服务"""
+        """Initializes the cache service."""
         self._cache = {}
         self._timestamps = {}
         self._lock = Lock()
 
     def get(self, key: str, ttl: int = 900) -> Optional[Any]:
         """
-        获取缓存数据
+        Gets cached data.
 
         Args:
-            key: 缓存键
-            ttl: 存活时间（秒），默认15分钟
+            key: The cache key.
+            ttl: Time to live in seconds, default 15 minutes.
 
         Returns:
-            缓存的值，如果不存在或已过期则返回None
+            The cached value, or None if it does not exist or has expired.
         """
         with self._lock:
             if key in self._cache:
-                # 检查是否过期
+                # Check if expired
                 if time.time() - self._timestamps[key] < ttl:
                     return self._cache[key]
                 else:
-                    # 已过期，删除缓存
+                    # Expired, delete from cache
                     del self._cache[key]
                     del self._timestamps[key]
         return None
 
     def set(self, key: str, value: Any) -> None:
         """
-        设置缓存数据
+        Sets cached data.
 
         Args:
-            key: 缓存键
-            value: 缓存值
+            key: The cache key.
+            value: The value to cache.
         """
         with self._lock:
             self._cache[key] = value
@@ -54,13 +54,13 @@ class CacheService:
 
     def delete(self, key: str) -> bool:
         """
-        删除缓存
+        Deletes from the cache.
 
         Args:
-            key: 缓存键
+            key: The cache key.
 
         Returns:
-            是否成功删除
+            Whether the deletion was successful.
         """
         with self._lock:
             if key in self._cache:
@@ -70,20 +70,20 @@ class CacheService:
         return False
 
     def clear(self) -> None:
-        """清空所有缓存"""
+        """Clears the entire cache."""
         with self._lock:
             self._cache.clear()
             self._timestamps.clear()
 
     def cleanup_expired(self, ttl: int = 900) -> int:
         """
-        清理过期缓存
+        Cleans up expired cache entries.
 
         Args:
-            ttl: 存活时间（秒）
+            ttl: Time to live in seconds.
 
         Returns:
-            清理的条目数量
+            The number of cleared entries.
         """
         with self._lock:
             current_time = time.time()
@@ -100,10 +100,10 @@ class CacheService:
 
     def get_stats(self) -> dict:
         """
-        获取缓存统计信息
+        Gets cache statistics.
 
         Returns:
-            统计信息字典
+            A dictionary of statistics.
         """
         with self._lock:
             return {
@@ -119,16 +119,16 @@ class CacheService:
             }
 
 
-# 全局缓存实例
+# Global cache instance
 _global_cache = None
 
 
 def get_cache() -> CacheService:
     """
-    获取全局缓存实例
+    Gets the global cache instance.
 
     Returns:
-        全局缓存服务实例
+        The global cache service instance.
     """
     global _global_cache
     if _global_cache is None:

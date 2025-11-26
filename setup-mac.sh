@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# 颜色定义
+# Color definitions
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -8,103 +8,103 @@ BLUE='\033[0;34m'
 BOLD='\033[1m'
 NC='\033[0m' # No Color
 
-echo -e "${BOLD}╔════════════════════════════════════════╗${NC}"
-echo -e "${BOLD}║  TrendRadar MCP 一键部署 (Mac)        ║${NC}"
-echo -e "${BOLD}╚════════════════════════════════════════╝${NC}"
+echo -e "${BOLD}╔══════════════════════════════════════╗${NC}"
+echo -e "${BOLD}║  TrendRadar MCP Setup (Mac)          ║${NC}"
+echo -e "${BOLD}╚══════════════════════════════════════╝${NC}"
 echo ""
 
-# 获取项目根目录
+# Get project root directory
 PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
-echo -e "📍 项目目录: ${BLUE}${PROJECT_ROOT}${NC}"
+echo -e "📍 Project Directory: ${BLUE}${PROJECT_ROOT}${NC}"
 echo ""
 
-# 检查 UV 是否已安装
+# Check if UV is installed
 if ! command -v uv &> /dev/null; then
-    echo -e "${YELLOW}[1/3] 🔧 UV 未安装，正在自动安装...${NC}"
-    echo "提示: UV 是一个快速的 Python 包管理器，只需安装一次"
+    echo -e "${YELLOW}[1/3] 🔧 UV not found, installing automatically...${NC}"
+    echo "Info: UV is a fast Python package manager and needs to be installed only once."
     echo ""
     curl -LsSf https://astral.sh/uv/install.sh | sh
 
     echo ""
-    echo "正在刷新 PATH 环境变量..."
+    echo "Refreshing PATH environment variable..."
     echo ""
 
-    # 添加 UV 到 PATH
+    # Add UV to PATH
     export PATH="$HOME/.cargo/bin:$PATH"
 
-    # 验证 UV 是否真正可用
+    # Verify if UV is now available
     if ! command -v uv &> /dev/null; then
-        echo -e "${RED}❌ [错误] UV 安装失败${NC}"
+        echo -e "${RED}❌ [ERROR] UV installation failed.${NC}"
         echo ""
-        echo "可能的原因："
-        echo "  1. 网络连接问题，无法下载安装脚本"
-        echo "  2. 安装路径权限不足"
-        echo "  3. 安装脚本执行异常"
+        echo "Possible reasons:"
+        echo "  1. Network issues preventing script download."
+        echo "  2. Insufficient permissions for the installation path."
+        echo "  3. The installation script failed to execute properly."
         echo ""
-        echo "解决方案："
-        echo "  1. 检查网络连接是否正常"
-        echo "  2. 手动安装: https://docs.astral.sh/uv/getting-started/installation/"
-        echo "  3. 或运行: curl -LsSf https://astral.sh/uv/install.sh | sh"
+        echo "Solutions:"
+        echo "  1. Check your internet connection."
+        echo "  2. Install manually: https://docs.astral.sh/uv/getting-started/installation/"
+        echo "  3. Or run: curl -LsSf https://astral.sh/uv/install.sh | sh"
         exit 1
     fi
 
-    echo -e "${GREEN}✅ [成功] UV 已安装${NC}"
-    echo -e "${YELLOW}⚠️  请重新运行此脚本以继续${NC}"
+    echo -e "${GREEN}✅ [SUCCESS] UV has been installed.${NC}"
+    echo -e "${YELLOW}⚠️  Please re-run this script to continue.${NC}"
     exit 0
 else
-    echo -e "${GREEN}[1/3] ✅ UV 已安装${NC}"
+    echo -e "${GREEN}[1/3] ✅ UV is already installed.${NC}"
     uv --version
 fi
 
 echo ""
-echo "[2/3] 📦 安装项目依赖..."
-echo "提示: 这可能需要 1-2 分钟，请耐心等待"
+echo "[2/3] 📦 Installing project dependencies..."
+echo "Info: This might take 1-2 minutes. Please be patient."
 echo ""
 
-# 创建虚拟环境并安装依赖
+# Create virtual environment and install dependencies
 uv sync
 
 if [ $? -ne 0 ]; then
     echo ""
-    echo -e "${RED}❌ [错误] 依赖安装失败${NC}"
-    echo "请检查网络连接后重试"
+    echo -e "${RED}❌ [ERROR] Failed to install dependencies.${NC}"
+    echo "Please check your internet connection and try again."
     exit 1
 fi
 
 echo ""
-echo -e "${GREEN}[3/3] ✅ 检查配置文件...${NC}"
+echo -e "${GREEN}[3/3] ✅ Checking for configuration file...${NC}"
 echo ""
 
-# 检查配置文件
+# Check for config file
 if [ ! -f "config/config.yaml" ]; then
-    echo -e "${YELLOW}⚠️  [警告] 未找到配置文件: config/config.yaml${NC}"
-    echo "请确保配置文件存在"
+    echo -e "${YELLOW}⚠️  [WARNING] Configuration file not found: config/config.yaml${NC}"
+    echo "Please ensure the configuration file exists."
     echo ""
 fi
 
-# 添加执行权限
+# Add execution permissions
 chmod +x start-http.sh 2>/dev/null || true
 
-# 获取 UV 路径
+# Get UV path
 UV_PATH=$(which uv)
 
 echo ""
-echo -e "${BOLD}╔════════════════════════════════════════╗${NC}"
-echo -e "${BOLD}║           部署完成！                   ║${NC}"
-echo -e "${BOLD}╚════════════════════════════════════════╝${NC}"
+echo -e "${BOLD}╔══════════════════════════════════════╗${NC}"
+echo -e "${BOLD}║           Setup Complete!            ║${NC}"
+echo -e "${BOLD}╚══════════════════════════════════════╝${NC}"
 echo ""
-echo "📋 下一步操作:"
+echo "📋 Next Steps:"
 echo ""
-echo "  1️⃣  打开 Cherry Studio"
-echo "  2️⃣  进入 设置 > MCP Servers > 添加服务器"
-echo "  3️⃣  填入以下配置:"
+echo "  1️⃣  Open Cherry Studio"
+echo "  2️⃣  Go to Settings > MCP Servers > Add Server"
+echo "  3️⃣  Fill in the following configuration:"
 echo ""
-echo "      名称: TrendRadar"
-echo "      描述: 新闻热点聚合工具"
-echo "      类型: STDIO"
-echo -e "      命令: ${BLUE}${UV_PATH}${NC}"
-echo "      参数（每个占一行）:"
+echo "      Name: TrendRadar"
+echo "      Description: News and Trending Topics Aggregator"
+echo "      Type: STDIO"
+echo -e "      Command: ${BLUE}${UV_PATH}${NC}"
+echo "      Arguments (one per line):"
 echo -e "        ${BLUE}--directory${NC}"
 echo -e "        ${BLUE}${PROJECT_ROOT}${NC}"
 echo -e "        ${BLUE}run${NC}"
@@ -112,7 +112,7 @@ echo -e "        ${BLUE}python${NC}"
 echo -e "        ${BLUE}-m${NC}"
 echo -e "        ${BLUE}mcp_server.server${NC}"
 echo ""
-echo "  4️⃣  保存并启用 MCP 开关"
+echo "  4️⃣  Save and enable the MCP switch"
 echo ""
-echo "📖 详细教程请查看: README-Cherry-Studio.md，本窗口别关，待会儿用于填入参数"
+echo "📖 For a detailed guide, please see: README-Cherry-Studio-EN.md. Keep this window open to copy the parameters."
 echo ""

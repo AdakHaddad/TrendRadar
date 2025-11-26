@@ -1,67 +1,64 @@
-胖东来
-于东来
+Pang Dong Lai
+Yu Donglai
 
 DeepSeek
-梁文锋
+Liang Wenfeng
 
-华为
-鸿蒙
+Huawei
+Hongmeng
 HarmonyOS
-任正非
+Ren Zhengfei
 
-比亚迪
-王传福
+BYD
+Wang Chuanfu
 
-大疆
 DJI
 
-宇树
-王兴兴
+Unitree
+Wang Xingxing
 
-智元
-灵犀
-稚晖君
-彭志辉
+Agibot
+Lingxi
+Zhihuijun
+Peng Zhihui
 
-黑神话
-冯骥
+Black Myth
+Feng Ji
 
-影之刃零
-梁其伟
+Phantom Blade Zero
+Liang Qiwei
 
-哪吒
-饺子
-杨宇
-!车
-!餐
+Ne Zha
+Jiaozi
+Yang Yu
+!car
+!food
 
-三体
-流浪地球
-刘慈欣
-郭帆
+Three-Body Problem
+The Wandering Earth
+Liu Cixin
+Guo Fan
 
-申奥
+Olympic Bid
 
-京东
-刘强东
+JD.com
+Liu Qiangdong
 
-字节
+ByteDance
 bytedance
-张一鸣
+Zhang Yiming
 
-特斯拉
-马斯克
+Tesla
+Musk
 
-微软
 Microsoft
 
-英伟达
 NVIDIA
-黄仁勋
+Jensen Huang
 
 AMD
 
-谷歌
+Google
 google
 gemini
 deepmind
@@ -80,34 +77,34 @@ ios
 
 ai
 !gai
-人工智能
+Artificial Intelligence
 
-自动驾驶
+Autonomous Driving
 
-机器人
+Robot
 
-国产
-中国
+Domestic
+China
 
-美国
-日本
-韩国
+USA
+Japan
+South Korea
 
-芯片
-光刻机
+Chip
+Lithography Machine
 
-科技
+Technology
 
-核能
+Nuclear Energy
 
-水电站
-雅鲁藏布江
+Hydropower Station
+Yarlung Tsangpo River
 
-新质生产力
+New Quality Productive Forces
 
-月球
-登月
-火星
-宇宙
-飞船
-航空
+Moon
+Moon Landing
+Mars
+Universe
+Spaceship
+Aviation

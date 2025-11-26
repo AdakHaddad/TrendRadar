@@ -1,471 +1,422 @@
-# TrendRadar MCP 工具使用问答
+# TrendRadar MCP Tool FAQ
 
-> AI 提问指南 - 如何通过对话使用新闻热点分析工具
+> An AI Prompting Guide - How to Use the News Trend Analysis Tools Through Conversation
 
-## ⚙️ 默认设置说明（重要！）
+## ⚙️ Default Settings Explained (Important!)
 
-默认采用以下优化策略，主要是为了节约 AI token 消耗：
+The following optimization strategies are used by default, primarily to save on AI token consumption:
 
-| 默认设置       | 说明                                    | 如何调整                              |
-| -------------- | --------------------------------------- | ------------------------------------- |
-| **限制条数**   | 默认返回 50 条新闻                      | 对话中说"返回前 10 条"或"给我 100 条" |
-| **时间范围**   | 默认查询今天的数据                      | 说"查询昨天"、"最近一周"或"1月1日到7日" |
-| **URL 链接**   | 默认不返回链接（节省约 160 tokens/条）  | 说"需要链接"或"包含 URL"              |
-| **关键词列表** | 默认不使用 frequency_words.txt 过滤新闻 | 只有调用"趋势话题"工具时才使用        |
+| Default Setting | Explanation | How to Adjust |
+|---|---|---|
+| **Limited Count** | Returns 50 news items by default | Say "return the top 10" or "give me 100" in your conversation |
+| **Time Range** | Queries today's data by default | Say "query yesterday," "last week," or "from January 1 to 7" |
+| **URL Links** | Does not return links by default (saves ~160 tokens/item) | Say "I need the links" or "include URLs" |
+| **Keyword List** | Does not filter news using `frequency_words.txt` by default | Only used when calling the "trending topics" tool |
 
-**⚠️ 重要：** AI 模型的选择直接影响工具调用效果，AI 越智能，调用越准确。当你解除上面的限制，比如从今天的查询，放宽到一周的查询，首先你要在本地有一周的数据，其次，token 消耗量可能会倍增（为什么说可能，比如我查询 分析'苹果'最近一周的热度趋势，如果一周中没多少苹果的新闻，那么 token消耗量可能反而很少）
+**⚠️ Important:** The choice of AI model directly impacts the tool's performance. A smarter AI will result in more accurate tool calls. When you lift the above restrictions, such as expanding a query from today to a week, you must have a week's worth of local data. Additionally, token consumption may increase significantly (it's only a possibility, for instance, if you query "analyze the trend of 'Apple' over the last week" and there's little news about Apple, the token usage might be low).
 
-**💡 提示：** 当你说"最近7天"时，AI会自动计算对应的日期范围（如 2025-10-18 至 2025-10-25）并传递给工具。
+**💡 Tip:** When you say "last 7 days," the AI will automatically calculate the corresponding date range (e.g., 2025-10-18 to 2025-10-25) and pass it to the tool.
 
+## 💰 AI Models
 
-## 💰 AI 模型
+Here, I'll use the **Siliconflow** platform as an example, which offers a variety of large models. Throughout the development and testing of this project, I used this platform for much of the feature testing and validation.
 
-下面我以 **[硅基流动](https://cloud.siliconflow.cn)** 平台作为例子，里面有很多大模型可选择。在开发和测试本项目的过程中，我使用本平台进行了许多的功能测试和验证。
+### 📊 Registration Comparison
 
-### 📊 注册方式对比
+| Registration Method | Direct Registration without Invitation Link | Registration with Invitation Link |
+|:---:|:---:|:---:|
+| Registration Link | [siliconflow.cn](https://cloud.siliconflow.cn) | [Invitation Link](https://cloud.siliconflow.cn/i/fqnyVaIU) |
+| Free Credits | 0 tokens | **20 million tokens** (≈$2) |
+| Additional Benefits | ❌ | ✅ The inviter also receives 20 million tokens |
 
-| 注册方式 | 无邀请链接直接注册 | 含有邀请链接注册  |
-|:-------:|:-------:|:-----------------:|
-| 注册链接 | [siliconflow.cn](https://cloud.siliconflow.cn) | [邀请链接](https://cloud.siliconflow.cn/i/fqnyVaIU) |
-| 免费额度 | 0 tokens | **2000万 tokens** (≈14元) |
-| 额外福利 | ❌ | ✅ 邀请者也获得2000万tokens |
+> 💡 **Tip:** The free credits above should allow for **over 200 queries**.
 
-> 💡 **提示**：上面的赠送额度，应该可以询问 **200次以上**
+### 🚀 Quick Start
 
+#### 1️⃣ Register and Get API Key
 
-### 🚀 快速开始
+1. Complete the registration using the link above.
+2. Visit the [API Key Management Page](https://cloud.siliconflow.cn/me/account/ak).
+3. Click "Create API Key."
+4. Copy the generated key (please keep it safe).
 
-#### 1️⃣ 注册并获取 API 密钥
+#### 2️⃣ Configure in Cherry Studio
 
-1. 使用上方链接完成注册
-2. 访问 [API 密钥管理页面](https://cloud.siliconflow.cn/me/account/ak)
-3. 点击「新建 API 密钥」
-4. 复制生成的密钥（请妥善保管）
-
-#### 2️⃣ 在 Cherry Studio 中配置
-
-1. 打开 **Cherry Studio**
-2. 进入「模型服务」设置
-3. 找到「硅基流动」
-4. 将复制的密钥粘贴到 **[API密钥]** 输入框
-5. 确保右上角勾选框打开后显示为 **绿色** ✅
+1. Open **Cherry Studio**.
+2. Go to "Model Service" settings.
+3. Find "Siliconflow."
+4. Paste the copied key into the **[API Key]** input box.
+5. Ensure the checkbox in the top right is turned on and shows **green** ✅.
 
 ---
 
-### ✨ 配置完成！
+### ✨ Configuration Complete!
 
-现在你可以开始使用本项目，享受稳定快速的 AI 服务了！
+You can now start using the project and enjoy stable, fast AI services!
 
-在你测试一次询问后，请立刻去 [硅基流动账单](https://cloud.siliconflow.cn/me/bills) 查询这一次的消耗量，心底有个估算。
+After your first test query, immediately check your usage on the [Siliconflow Billing Page](https://cloud.siliconflow.cn/me/bills) to get an estimate of your consumption.
 
+## Basic Queries
 
-## 基础查询
+### Q1: How to view the latest news?
 
-### Q1: 如何查看最新的新闻？
+**You can ask:**
+- "Show me the latest news"
+- "Query today's trending news"
+- "Get the latest 10 news items from Zhihu and Weibo"
+- "View the latest news, including links"
 
-**你可以这样问：**
+**Tool called:** `get_latest_news`
 
-- "给我看看最新的新闻"
-- "查询今天的热点新闻"
-- "获取知乎和微博的最新 10 条新闻"
-- "查看最新新闻，需要包含链接"
+**Tool's return behavior:**
+- The MCP tool returns the latest 50 news items from all platforms to the AI.
+- URLs are not included (to save tokens).
 
-**调用的工具：** `get_latest_news`
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize** and show only a portion of the news (e.g., top 10-20).
+- ✅ If you want to see all 50, you must explicitly ask: "show all news" or "list all 50 items in full."
+- 💡 This is the natural behavior of the AI model, not a limitation of the tool.
 
-**工具返回行为：**
-
-- MCP 工具会返回所有平台的最新 50 条新闻给 AI
-- 不包含 URL 链接（节省 token）
-
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会自动总结**，只展示部分新闻（如 TOP 10-20 条）
-- ✅ 如果你想看全部 50 条，需要明确要求："展示所有新闻"或"完整列出所有 50 条"
-- 💡 这是 AI 模型的自然行为，不是工具的限制
-
-**可以调整：**
-
-- 指定平台：如"只看知乎的"
-- 调整数量：如"返回前 20 条"
-- 包含链接：如"需要链接"
-- **要求完整展示**：如"展示全部，不要总结"
+**Adjustable parameters:**
+- Specify platforms: e.g., "only look at Zhihu"
+- Adjust the number: e.g., "return the top 20"
+- Include links: e.g., "I need the links"
+- **Request full display:** e.g., "show everything, do not summarize"
 
 ---
 
-### Q2: 如何查询特定日期的新闻？
+### Q2: How to query news for a specific date?
 
-**你可以这样问：**
+**You can ask:**
+- "Query yesterday's news"
+- "Show me the news from Zhihu 3 days ago"
+- "What was the news on 2025-10-10"
+- "News from last Monday"
+- "Show me the latest news" (automatically queries today)
 
-- "查询昨天的新闻"
-- "看看 3 天前知乎的新闻"
-- "2025-10-10 的新闻有哪些"
-- "上周一的新闻"
-- "给我看看最新新闻"（自动查询今天）
+**Tool called:** `get_news_by_date`
 
-**调用的工具：** `get_news_by_date`
+**Supported date formats:**
+- Relative dates: today, yesterday, the day before, 3 days ago
+- Weekdays: last Monday, this Wednesday
+- Absolute dates: 2025-10-10, October 10
 
-**支持的日期格式：**
+**Tool's return behavior:**
+- Automatically queries today if no date is specified (to save tokens).
+- The MCP tool returns 50 news items from all platforms to the AI.
+- URLs are not included.
 
-- 相对日期：今天、昨天、前天、3 天前
-- 星期：上周一、本周三、last monday
-- 绝对日期：2025-10-10、10 月 10 日
-
-**工具返回行为：**
-
-- 不指定日期时自动查询今天（节省 token）
-- MCP 工具会返回所有平台的 50 条新闻给 AI
-- 不包含 URL 链接
-
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会自动总结**，只展示部分新闻（如 TOP 10-20 条）
-- ✅ 如果你想看全部，需要明确要求："展示所有新闻，不要总结"
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize** and show only a portion of the news (e.g., top 10-20).
+- ✅ If you want to see everything, you must explicitly ask: "show all news, do not summarize."
 
 ---
 
-### Q3: 如何查看我关注的话题频率统计？
+### Q3: How to check the frequency statistics of my followed topics?
 
-**你可以这样问：**
+**You can ask:**
+- "How many times did my followed words appear today"
+- "Show me which of my followed words are the most popular"
+- "Analyze the frequency of the followed words in `frequency_words.txt`"
 
-- "我关注的词今天出现了多少次"
-- "看看我的关注词列表中哪些词最热门"
-- "统计一下 frequency_words.txt 中的关注词频率"
+**Tool called:** `get_trending_topics`
 
-**调用的工具：** `get_trending_topics`
-
-**重要说明：**
-
-- 本工具**不是**自动提取新闻热点
-- 而是统计你在 `config/frequency_words.txt` 中设置的**个人关注词**
-- 这是一个**可自定义**的列表，你可以根据兴趣添加关注词
+**Important note:**
+- This tool **does not** automatically extract trending topics from the news.
+- Instead, it analyzes the **personal keywords** you have set in `config/frequency_words.txt`.
+- This is a **customizable** list that you can modify based on your interests.
 
 ---
 
-## 搜索检索
+## Search and Retrieval
 
-### Q4: 如何搜索包含特定关键词的新闻？
+### Q4: How to search for news containing a specific keyword?
 
-**你可以这样问：**
+**You can ask:**
+- "Search for news containing 'artificial intelligence'"
+- "Find reports about 'Tesla price cut'"
+- "Search for news related to Musk and return the top 20"
+- "Find news about 'iPhone 16' from the last 7 days"
+- "Find news related to 'Tesla' from January 1 to 7, 2025"
+- "Find the link for the 'iPhone 16 launch' news"
 
-- "搜索包含'人工智能'的新闻"
-- "查找关于'特斯拉降价'的报道"
-- "搜索马斯克相关的新闻，返回前 20 条"
-- "查找最近7天关于'iPhone 16'的新闻"
-- "查找2025年1月1日到7日'特斯拉'的相关新闻"
-- "查找'iPhone 16 发布'这条新闻的链接"
+**Tool called:** `search_news`
 
-**调用的工具：** `search_news`
+**Tool's return behavior:**
+- Uses keyword-based search mode.
+- Searches today's data by default.
+- The AI automatically converts relative times like "last 7 days" or "last week" into specific date ranges.
+- The MCP tool returns a maximum of 50 results to the AI.
+- URLs are not included.
 
-**工具返回行为：**
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize** and show only a portion of the search results.
+- ✅ If you want to see everything, you must explicitly ask: "show all search results."
 
-- 使用关键词模式搜索
-- 默认搜索今天的数据
-- AI会自动将"最近7天"、"上周"等相对时间转换为具体日期范围
-- MCP 工具会返回最多 50 条结果给 AI
-- 不包含 URL 链接
+**Adjustable parameters:**
+- Specify a time range:
+  - Relative: "search the last week" (AI calculates the date)
+  - Absolute: "search from January 1 to 7, 2025"
+- Specify platforms: e.g., "only search Zhihu"
+- Adjust sorting: e.g., "sort by weight"
+- Include links: e.g., "I need the links"
 
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会自动总结**，只展示部分搜索结果
-- ✅ 如果你想看全部，需要明确要求："展示所有搜索结果"
-
-**可以调整：**
-
-- 指定时间范围：
-  - 相对方式："搜索最近一周的"（AI 自动计算日期）
-  - 绝对日期："搜索2025年1月1日到7日的"
-- 指定平台：如"只搜索知乎"
-- 调整排序：如"按权重排序"
-- 包含链接：如"需要链接"
-
-**示例对话：**
-
+**Example conversation:**
 ```
-用户：搜索最近7天关于"人工智能突破"的新闻
-AI：（自动计算：date_range={"start": "2025-10-18", "end": "2025-10-25"}）
+User: Search for news about "AI breakthrough" from the last 7 days.
+AI: (automatically calculates: date_range={"start": "2025-10-18", "end": "2025-10-25"})
 
-用户：查找2025年1月的"特斯拉"报道
-AI：（date_range={"start": "2025-01-01", "end": "2025-01-31"}）
+User: Find reports on "Tesla" from January 2025.
+AI: (date_range={"start": "2025-01-01", "end": "2025-01-31"})
 ```
 
 ---
 
-### Q5: 如何查找历史相关新闻？
+### Q5: How to find related historical news?
 
-**你可以这样问：**
+**You can ask:**
+- "Find news related to 'AI breakthrough' from yesterday"
+- "Search for historical reports about 'Tesla' from last week"
+- "Find news related to 'ChatGPT' from last month"
+- "Show me historical news related to the 'iPhone launch event'"
 
-- "查找昨天与'人工智能突破'相关的新闻"
-- "搜索上周关于'特斯拉'的历史报道"
-- "找出上个月与'ChatGPT'相关的新闻"
-- "看看'iPhone 发布会'相关的历史新闻"
+**Tool called:** `search_related_news_history`
 
-**调用的工具：** `search_related_news_history`
+**Tool's return behavior:**
+- Searches yesterday's data.
+- Similarity threshold of 0.4.
+- The MCP tool returns a maximum of 50 results to the AI.
+- URLs are not included.
 
-**工具返回行为：**
-
-- 搜索昨天的数据
-- 相似度阈值 0.4
-- MCP 工具会返回最多 50 条结果给 AI
-- 不包含 URL 链接
-
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会自动总结**，只展示部分相关新闻
-- ✅ 如果你想看全部，需要明确要求："展示所有相关新闻"
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize** and show only a portion of the related news.
+- ✅ If you want to see everything, you must explicitly ask: "show all related news."
 
 ---
 
-## 趋势分析
+## Trend Analysis
 
-### Q6: 如何分析话题的热度趋势？
+### Q6: How to analyze the popularity trend of a topic?
 
-**你可以这样问：**
+**You can ask:**
+- "Analyze the popularity trend of 'artificial intelligence' over the last week"
+- "See if the 'Tesla' topic was a flash in the pan or a sustained trend"
+- "Detect any suddenly viral topics from today"
+- "Predict what the next hot topics might be"
+- "Analyze the lifecycle of 'Bitcoin' in December 2024"
 
-- "分析'人工智能'最近一周的热度趋势"
-- "看看'特斯拉'话题是昙花一现还是持续热点"
-- "检测今天有哪些突然爆火的话题"
-- "预测接下来可能的热点话题"
-- "分析'比特币'在2024年12月的生命周期"
+**Tool called:** `analyze_topic_trend`
 
-**调用的工具：** `analyze_topic_trend`
+**Tool's return behavior:**
+- Supports multiple analysis modes: popularity trend, lifecycle, anomaly detection, prediction.
+- The AI automatically converts relative times like "last week" into specific date ranges.
+- Analyzes the last 7 days of data by default.
+- Statistics are aggregated at a daily granularity.
 
-**工具返回行为：**
+**AI's display behavior:**
+- Will usually show the trend analysis results and a chart.
+- The AI may summarize key findings.
 
-- 支持多种分析模式：热度趋势、生命周期、异常检测、预测
-- AI会自动将"最近一周"等相对时间转换为具体日期范围
-- 默认分析最近7天数据
-- 按天粒度统计
-
-**AI 展示行为：**
-
-- 通常会展示趋势分析结果和图表
-- AI 可能会总结关键发现
-
-**示例对话：**
-
+**Example conversation:**
 ```
-用户：分析'人工智能'最近一周的生命周期
-AI：（自动计算：date_range={"start": "2025-10-18", "end": "2025-10-25"}）
+User: Analyze the lifecycle of 'artificial intelligence' over the last week.
+AI: (automatically calculates: date_range={"start": "2025-10-18", "end": "2025-10-25"})
 
-用户：看看'比特币'在2024年12月是昙花一现还是持续热点
-AI：（date_range={"start": "2024-12-01", "end": "2024-12-31"}）
+User: See if 'Bitcoin' was a flash in the pan or a sustained trend in December 2024.
+AI: (date_range={"start": "2024-12-01", "end": "2024-12-31"})
 ```
 
 ---
 
-## 数据洞察
+## Data Insights
 
-### Q7: 如何对比不同平台对话题的关注度？
+### Q7: How to compare the attention given to a topic across different platforms?
 
-**你可以这样问：**
+**You can ask:**
+- "Compare the attention given to the 'artificial intelligence' topic across various platforms"
+- "See which platform updates most frequently"
+- "Analyze which keywords often appear together"
 
-- "对比各个平台对'人工智能'话题的关注度"
-- "看看哪个平台更新最频繁"
-- "分析一下哪些关键词经常一起出现"
+**Tool called:** `analyze_data_insights`
 
-**调用的工具：** `analyze_data_insights`
+**Three insight modes:**
 
-**三种洞察模式：**
+| Mode | Function | Example Query |
+|---|---|---|
+| **Platform Comparison** | Compares attention across platforms | "Compare the attention to 'AI' across platforms" |
+| **Activity Statistics** | Analyzes platform publishing frequency | "See which platform updates most frequently" |
+| **Keyword Co-occurrence** | Analyzes keyword associations | "Which keywords often appear together" |
 
-| 模式           | 功能             | 示例问法                   |
-| -------------- | ---------------- | -------------------------- |
-| **平台对比**   | 对比各平台关注度 | "对比各平台对'AI'的关注度" |
-| **活跃度统计** | 统计平台发布频率 | "看看哪个平台更新最频繁"   |
-| **关键词共现** | 分析关键词关联   | "哪些关键词经常一起出现"   |
+**Tool's return behavior:**
+- Platform comparison mode.
+- Analyzes today's data.
+- Minimum frequency for keyword co-occurrence is 3.
 
-**工具返回行为：**
-
-- 平台对比模式
-- 分析今天的数据
-- 关键词共现最小频次 3 次
-
-**AI 展示行为：**
-
-- 通常会展示分析结果和统计数据
-- AI 可能会总结洞察发现
+**AI's display behavior:**
+- Will usually show the analysis results and statistical data.
+- The AI may summarize the insights.
 
 ---
 
-## 情感分析
+## Sentiment Analysis
 
-### Q8: 如何分析新闻的情感倾向？
+### Q8: How to analyze the sentiment of news?
 
-**你可以这样问：**
+**You can ask:**
+- "Analyze the sentiment of today's news"
+- "See if the news about 'Tesla' is positive or negative"
+- "Analyze the sentiment towards 'artificial intelligence' on each platform"
+- "Check the sentiment of 'Bitcoin' over the last week, selecting the top 20 most important articles"
 
-- "分析一下今天新闻的情感倾向"
-- "看看'特斯拉'相关新闻是正面还是负面的"
-- "分析各平台对'人工智能'的情感态度"
-- "看看'比特币'一周内的情感倾向，选择前 20 条最重要的"
+**Tool called:** `analyze_sentiment`
 
-**调用的工具：** `analyze_sentiment`
+**Tool's return behavior:**
+- Analyzes today's data.
+- The MCP tool returns a maximum of 50 news items to the AI.
+- Sorted by weight (prioritizing important news).
+- URLs are not included.
 
-**工具返回行为：**
+**AI's display behavior (Important):**
+- ⚠️ This tool returns an **AI prompt**, not a direct sentiment analysis result.
+- The AI will generate a sentiment analysis report based on the prompt.
+- It will usually show the sentiment distribution, key findings, and representative news articles.
 
-- 分析今天的数据
-- MCP 工具会返回最多 50 条新闻给 AI
-- 按权重排序（优先展示重要新闻）
-- 不包含 URL 链接
-
-**AI 展示行为（重要）：**
-
-- ⚠️ 本工具返回 **AI 提示词**，不是直接的情感分析结果
-- AI 会根据提示词生成情感分析报告
-- 通常会展示情感分布、关键发现和代表性新闻
-
-**可以调整：**
-
-- 指定话题：如"关于'特斯拉'"
-- 指定时间：如"最近一周"
-- 调整数量：如"返回前 20 条"
+**Adjustable parameters:**
+- Specify a topic: e.g., "about 'Tesla'"
+- Specify a time: e.g., "last week"
+- Adjust the number: e.g., "return the top 20"
 
 ---
 
-### Q9: 如何查找相似的新闻报道？
+### Q9: How to find similar news reports?
 
-**你可以这样问：**
+**You can ask:**
+- "Find news similar to 'Tesla price cut'"
+- "Find similar reports about the iPhone launch"
+- "See if there are any reports similar to this news"
+- "Find similar news, I need the links"
 
-- "找出和'特斯拉降价'相似的新闻"
-- "查找关于 iPhone 发布的类似报道"
-- "看看有没有和这条新闻相似的报道"
-- "找相似新闻，需要链接"
+**Tool called:** `find_similar_news`
 
-**调用的工具：** `find_similar_news`
+**Tool's return behavior:**
+- Similarity threshold of 0.6.
+- The MCP tool returns a maximum of 50 results to the AI.
+- URLs are not included.
 
-**工具返回行为：**
-
-- 相似度阈值 0.6
-- MCP 工具会返回最多 50 条结果给 AI
-- 不包含 URL 链接
-
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会自动总结**，只展示部分相似新闻
-- ✅ 如果你想看全部，需要明确要求："展示所有相似新闻"
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize** and show only a portion of the similar news.
+- ✅ If you want to see everything, you must explicitly ask: "show all similar news."
 
 ---
 
-### Q10: 如何生成每日或每周的热点摘要？
+### Q10: How to generate a daily or weekly summary of hot topics?
 
-**你可以这样问：**
+**You can ask:**
+- "Generate a summary report of today's news"
+- "Give me a summary of this week's hot topics"
+- "Generate a news analysis report for the past 7 days"
 
-- "生成今天的新闻摘要报告"
-- "给我一份本周的热点总结"
-- "生成过去 7 天的新闻分析报告"
+**Tool called:** `generate_summary_report`
 
-**调用的工具：** `generate_summary_report`
-
-**报告类型：**
-
-- 每日摘要：总结当天的热点新闻
-- 每周摘要：总结一周的热点趋势
+**Report types:**
+- Daily summary: Summarizes the hot news of the day.
+- Weekly summary: Summarizes the hot trends of the week.
 
 ---
 
-## 系统管理
+## System Management
 
-### Q11: 如何查看系统配置？
+### Q11: How to view the system configuration?
 
-**你可以这样问：**
+**You can ask:**
+- "View the current system configuration"
+- "Show me the content of the configuration file"
+- "What are the available platforms?"
+- "What is the current weight configuration?"
 
-- "查看当前系统配置"
-- "显示配置文件内容"
-- "有哪些可用的平台？"
-- "当前的权重配置是什么？"
+**Tool called:** `get_current_config`
 
-**调用的工具：** `get_current_config`
-
-**可以查询：**
-
-- 可用平台列表
-- 爬虫配置（请求间隔、超时设置）
-- 权重配置（排名权重、频次权重）
-- 通知配置（钉钉、微信）
+**Queryable information:**
+- List of available platforms
+- Crawler configuration (request interval, timeout settings)
+- Weight configuration (rank weight, frequency weight)
+- Notification configuration (DingTalk, WeChat)
 
 ---
 
-### Q12: 如何检查系统运行状态？
+### Q12: How to check the system's operational status?
 
-**你可以这样问：**
+**You can ask:**
+- "Check the system status"
+- "Is the system running normally?"
+- "When was the last crawl?"
+- "How many days of historical data are there?"
 
-- "检查系统状态"
-- "系统运行正常吗？"
-- "最后一次爬取是什么时候？"
-- "有多少天的历史数据？"
+**Tool called:** `get_system_status`
 
-**调用的工具：** `get_system_status`
-
-**返回信息：**
-
-- 系统版本和状态
-- 最后爬取时间
-- 历史数据天数
-- 健康检查结果
+**Returned information:**
+- System version and status
+- Last crawl time
+- Number of days of historical data
+- Health check results
 
 ---
 
-### Q13: 如何手动触发爬取任务？
+### Q13: How to manually trigger a crawl task?
 
-**你可以这样问：**
+**You can ask:**
+- "Please crawl the current news from Toutiao" (temporary query)
+- "Help me crawl the latest news from Zhihu and Weibo and save it" (persistent)
+- "Trigger a crawl and save the data" (persistent)
+- "Get real-time data from 36Kr without saving" (temporary query)
 
-- "请你爬取当前的今日头条的新闻"（临时查询）
-- "帮我抓取一下知乎和微博的最新新闻并保存"（持久化）
-- "触发一次爬取并保存数据"（持久化）
-- "获取 36 氪 的实时数据但不保存"（临时查询）
+**Tool called:** `trigger_crawl`
 
-**调用的工具：** `trigger_crawl`
+**Two modes:**
 
-**两种模式：**
+| Mode | Purpose | Example |
+|---|---|---|
+| **Temporary Crawl** | Returns data without saving | "Crawl the news from Toutiao" |
+| **Persistent Crawl** | Saves to the `output` folder | "Crawl and save the news from Zhihu" |
 
-| 模式           | 用途                 | 示例                 |
-| -------------- | -------------------- | -------------------- |
-| **临时爬取**   | 只返回数据不保存     | "爬取今日头条的新闻" |
-| **持久化爬取** | 保存到 output 文件夹 | "抓取并保存知乎新闻" |
+**Tool's return behavior:**
+- Temporary crawl mode (does not save).
+- Crawls all platforms.
+- URLs are not included.
 
-**工具返回行为：**
+**AI's display behavior (Important):**
+- ⚠️ **The AI will usually summarize the crawl results** and show only a portion of the news.
+- ✅ If you want to see everything, you must explicitly ask: "show all crawled news."
 
-- 临时爬取模式（不保存）
-- 爬取所有平台
-- 不包含 URL 链接
-
-**AI 展示行为（重要）：**
-
-- ⚠️ **AI 通常会总结爬取结果**，只展示部分新闻
-- ✅ 如果你想看全部，需要明确要求："展示所有爬取的新闻"
-
-**可以调整：**
-
-- 指定平台：如"只爬取知乎"
-- 保存数据：说"并保存"或"保存到本地"
-- 包含链接：说"需要链接"
+**Adjustable parameters:**
+- Specify platforms: e.g., "only crawl Zhihu"
+- Save data: say "and save" or "save to local"
+- Include links: say "I need the links"
 
 ---
 
-## 💡 使用技巧
+## 💡 Usage Tips
 
-### 1. 如何让 AI 展示全部数据而不是自动总结？
+### 1. How to make the AI show all data instead of summarizing?
 
-**背景**: 有时 AI 会自动总结数据，只展示部分内容，即使工具返回了完整的 50 条数据。
+**Background:** Sometimes the AI will automatically summarize data and only show a portion of the content, even if the tool returned the full 50 items.
 
-**如果 AI 仍然总结，你可以**:
+**If the AI still summarizes, you can:**
+- **Method 1 - Be explicit:** "Please show all news, do not summarize."
+- **Method 2 - Specify the number:** "Show all 50 news items."
+- **Method 3 - Question the behavior:** "Why did you only show 15? I want to see all of them."
+- **Method 4 - State it upfront:** "Query today's news and show all results in full."
 
-- **方法 1 - 明确要求**: "请展示全部新闻，不要总结"
-- **方法 2 - 指定数量**: "展示所有 50 条新闻"
-- **方法 3 - 质疑行为**: "为什么只展示了 15 条？我要看全部"
-- **方法 4 - 提前说明**: "查询今天的新闻，完整展示所有结果"
+**Note:** The AI may still adjust its display based on the context.
 
-**注意**: AI 仍可能根据上下文调整展示方式。
+### 2. How to combine multiple tools?
 
+**Example: In-depth analysis of a topic**
+1. First, search: "Search for news related to 'artificial intelligence'."
+2. Then, analyze the trend: "Analyze the popularity trend of 'artificial intelligence'."
+3. Finally, analyze the sentiment: "Analyze the sentiment of 'artificial intelligence' news."
 
-### 2. 如何组合使用多个工具？
-
-**示例：深度分析某个话题**
-
-1. 先搜索："搜索'人工智能'相关新闻"
-2. 再分析趋势："分析'人工智能'的热度趋势"
-3. 最后情感分析："分析'人工智能'新闻的情感倾向"
-
-**示例：追踪某个事件**
-
-1. 查看最新："查询今天关于'iPhone'的新闻"
-2. 查找历史："查找上周与'iPhone'相关的历史新闻"
-3. 找相似报道："找出和'iPhone 发布会'相似的新闻"
+**Example: Tracking an event**
+1. Check the latest: "Query today's news about 'iPhone'."
+2. Find historical context: "Find historical news related to 'iPhone' from last week."
+3. Find similar reports: "Find news similar to the 'iPhone launch event'."
