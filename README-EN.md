@@ -1986,15 +1986,15 @@ Cherry Studio provides GUI config interface, 5-minute quick deployment, complex 
 
 **Illustrated Deployment Tutorial**: Now updated to my WeChat Official Account (see [FAQ & Support](#-faq--support)), reply "mcp" to get
 
-**Detailed Deployment Tutorial**: [README-Cherry-Studio.md](README-Cherry-Studio.md)
+**Detailed Deployment Tutorial**: [README-Cherry-Studio-EN.md](README-Cherry-Studio-EN.md)
 
 **Deployment Mode Description**:
 - **STDIO Mode (Recommended)**: One-time configuration, no need to reconfigure later. The **illustrated deployment tutorial** only demonstrates this mode's configuration.
-- **HTTP Mode (Alternative)**: If STDIO mode configuration encounters issues, you can use HTTP mode. This mode's configuration is basically the same as STDIO, but only requires copy-pasting one line, less error-prone. The only thing to note is that you need to manually start the service before each use. For details, refer to the HTTP mode section at the bottom of [README-Cherry-Studio.md](README-Cherry-Studio.md).
+- **HTTP Mode (Alternative)**: If STDIO mode configuration encounters issues, you can use HTTP mode. This mode's configuration is basically the same as STDIO, but only requires copy-pasting one line, less error-prone. The only thing to note is that you need to manually start the service before each use. For details, refer to the HTTP mode section at the bottom of [README-Cherry-Studio-EN.md](README-Cherry-Studio-EN.md).
 
 ### 2. Learning to Talk with AI
 
-**Detailed Conversation Tutorial**: [README-MCP-FAQ.md](README-MCP-FAQ.md)
+**Detailed Conversation Tutorial**: [README-MCP-FAQ-EN.md](README-MCP-FAQ-EN.md)
 
 **Question Effect**:
 
